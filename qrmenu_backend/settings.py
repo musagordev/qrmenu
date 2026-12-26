@@ -11,21 +11,24 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 """
 
 from pathlib import Path
+import os
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-lg0*4g)-vl-ul$z7aqrwtg*js@f6e&b8n=e)9f+n$aoab!628v'
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get("DJANGO_DEBUG", "False") == "True"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 
 
 # Application definition
@@ -139,10 +142,4 @@ REST_FRAMEWORK  = {
     )
 }
 
-STRIPE_API_SECRET_KEY = "sk_test_51P3HMyDzO7V1oBUxBG2vJBW6jKc8P3bIWPmJ5mkgRkkqcL4vA0BdwU4glva1bgfbdDsmRKOTaYiIEykMovKmKurW00PFoRJMVH"
-
-try:
-    import django_heroku
-    django_heroku.settings(locals())    
-except:
-    pass
+STRIPE_API_SECRET_KEY = os.environ["STRIPE_API_SECRET_KEY"]
