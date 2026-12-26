@@ -44,14 +44,14 @@ function request(path, { data = null, token = null, method = "GET"}) {
 }
 
 export function signIn(username,password) {
-    return request("http://localhost:8000/auth/token/login", {
+    return request("/auth/token/login", {
         data: {username,password},
         method: "POST",
     })
 }
 
 export function register(username,password) {
-    return request("http://localhost:8000/auth/users/", {
+    return request("/auth/users/", {
         data: {username,password},
         method: "POST",
     })
